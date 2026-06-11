@@ -12,8 +12,8 @@ sap.ui.define([
 
         onNavBack: function () {
             var oRouter = this.getOwnerComponent().getRouter();
-            oRouter.navTo("home");
-            this.getView().getModel().setProperty("/selectedNavTab", "home");
+            oRouter.navTo("sauda");
+            this.getView().getModel().setProperty("/selectedNavTab", "sauda");
         },
 
         toggleSaudaFilter: function () {
@@ -61,8 +61,16 @@ sap.ui.define([
                         html += '    <div class="pt-3 first:pt-0">';
                         html += '      <div class="flex justify-between items-center mb-1">';
                         html += '        <span class="text-xs font-bold text-slate-900 flex items-center gap-1.5"><span class="text-[#f37a20]">#</span>' + booking.id + '</span>';
-                        html += '        <span class="bg-[#eef7ec] text-[#0e984a] text-[10px] font-bold px-2.5 py-0.5 rounded-full flex items-center gap-1 border border-emerald-100">';
-                        html += '          <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>✔ ' + booking.status;
+                        var isPending = booking.status.toLowerCase() === 'pending';
+                        var statusStyle = isPending 
+                            ? 'background-color: #fff7ed; color: #ea580c; border-color: #ffedd5;' 
+                            : 'background-color: #eef7ec; color: #0e984a; border-color: #d1fae5;';
+                        var statusIcon = isPending 
+                            ? '<svg class="w-3 h-3 inline-block" style="color: #f97316;" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6v6h4.5m4.5 0a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>'
+                            : '<span class="w-1.5 h-1.5 rounded-full inline-block" style="background-color: #10b981;"></span>✔ ';
+
+                        html += '        <span style="' + statusStyle + '" class="text-[10px] font-bold px-2.5 py-0.5 rounded-full flex items-center gap-1 border">';
+                        html += '          ' + statusIcon + ' ' + booking.status;
                         html += '        </span>';
                         html += '      </div>';
                         html += '      <div class="flex justify-between items-center">';

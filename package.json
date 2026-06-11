@@ -1,5 +1,5 @@
 {
-  "name": "distributor-app",
+  "name": "dashboardsauda",
   "version": "0.0.1",
   "description": "An SAP Fiori application.",
   "keywords": [
@@ -16,7 +16,7 @@
   "scripts": {
     "start": "fiori run --open \"test/flp.html#app-preview\"",
     "start-local": "fiori run --config ./ui5-local.yaml --open \"test/flp.html#app-preview\"",
-    "build": "ui5 build --config=ui5.yaml --clean-dest --dest dist && node -e \"require('fs').copyFileSync('xs-app.json', 'dist/xs-app.json')\" && cd dist && npx -y bestzip distributor-app.zip *",
+    "build": "ui5 build --config=ui5.yaml --clean-dest --dest dist && node -e \"require('fs').copyFileSync('xs-app.json', 'dist/xs-app.json')\" && cd dist && npx -y bestzip dashboardsauda.zip *",
     "deploy": "fiori verify",
     "deploy-config": "fiori add deploy-config",
     "start-noflp": "fiori run --open \"/index.html?sap-ui-xx-viewCache=false\"",

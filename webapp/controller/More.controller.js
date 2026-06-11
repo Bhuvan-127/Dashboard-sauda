@@ -27,6 +27,18 @@ sap.ui.define([
                 title: sTitle,
                 message: sMessage
             });
+        },
+
+        onLogout: function () {
+            // Reset the authentication state
+            var oAppState = this.getOwnerComponent().getModel("appState");
+            if (oAppState) {
+                oAppState.setProperty("/isLoggedIn", false);
+            }
+            
+            // Navigate back to the login screen and replace history to prevent forward navigation
+            var oRouter = this.getOwnerComponent().getRouter();
+            oRouter.navTo("login", {}, true);
         }
     });
 });

@@ -1,0 +1,11 @@
+{
+  "name": "dashboardsauda-approuter",
+  "version": "1.0.0",
+  "description": "Standalone Approuter for Sauda Distributor Application",
+  "scripts": {
+    "start": "node node_modules/@sap/approuter/approuter.js"
+  },
+  "dependencies": {
+    "@sap/approuter": "^14.0.0"
+  }
+}

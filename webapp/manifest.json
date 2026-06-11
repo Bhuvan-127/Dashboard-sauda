@@ -78,8 +78,13 @@
       },
       "routes": [
         {
-          "name": "home",
+          "name": "login",
           "pattern": "",
+          "target": ["login"]
+        },
+        {
+          "name": "home",
+          "pattern": "home",
           "target": ["home"]
         },
         {
@@ -119,6 +124,10 @@
         }
       ],
       "targets": {
+        "login": {
+          "id": "Login",
+          "viewName": "Login"
+        },
         "home": {
           "id": "Home",
           "viewName": "Home"
@@ -132,8 +141,8 @@
           "viewName": "Sales"
         },
         "stp": {
-          "id": "Stp",
-          "viewName": "Stp"
+          "id": "STP",
+          "viewName": "STP"
         },
         "more": {
           "id": "More",

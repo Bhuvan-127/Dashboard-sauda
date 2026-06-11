@@ -48,8 +48,8 @@
               <!-- Dynamic Progress bar -->
               <html:div class="w-full bg-slate-100 h-2.5 rounded-full overflow-hidden mb-5">
                 <html:div 
-                  class="h-full bg-gradient-to-r from-[#fab915] to-[#f37a20] rounded-full transition-all duration-500"
-                  style="width: {path: '/activeSaudaMetrics', formatter: '.formatProgressBarWidth'}"
+                  class="custom-horizontal-progress h-full bg-gradient-to-r from-[#fab915] to-[#f37a20] rounded-full transition-all duration-500"
+                  style="width: 0%;"
                 ></html:div>
               </html:div>
 
@@ -62,7 +62,36 @@
                   <html:div class="absolute inset-x-0 bottom-16 border-b border-slate-100 w-full"></html:div>
                   <html:div class="absolute inset-x-0 bottom-24 border-b border-slate-100 w-full"></html:div>
 
-                  <core:HTML sanitizeContent="false" xmlns:core="sap.ui.core" content="{path: '/activeSaudaMetrics', formatter: '.formatWeeklyChart'}" />
+                  <html:div class="w-full flex justify-between px-1 h-full z-10" id="staticWeeklyBarsContainer">
+                    <html:div class="flex flex-col items-center justify-end h-full gap-2 w-10">
+                      <html:div class="flex items-end justify-center gap-1 w-full h-full pb-1">
+                        <html:div class="custom-target-bar-0 w-3 bg-[#0ca2db] rounded-t-sm transition-all duration-500" style="height: 0%;"></html:div>
+                        <html:div class="custom-achieve-bar-0 w-3 bg-gradient-to-t from-[#85c441] to-[#a2d867] rounded-t-sm shadow-sm transition-all duration-500" style="height: 0%;"></html:div>
+                      </html:div>
+                      <html:span class="text-[9px] font-bold text-slate-400">Week 1</html:span>
+                    </html:div>
+                    <html:div class="flex flex-col items-center justify-end h-full gap-2 w-10">
+                      <html:div class="flex items-end justify-center gap-1 w-full h-full pb-1">
+                        <html:div class="custom-target-bar-1 w-3 bg-[#0ca2db] rounded-t-sm transition-all duration-500" style="height: 0%;"></html:div>
+                        <html:div class="custom-achieve-bar-1 w-3 bg-gradient-to-t from-[#85c441] to-[#a2d867] rounded-t-sm shadow-sm transition-all duration-500" style="height: 0%;"></html:div>
+                      </html:div>
+                      <html:span class="text-[9px] font-bold text-slate-400">Week 2</html:span>
+                    </html:div>
+                    <html:div class="flex flex-col items-center justify-end h-full gap-2 w-10">
+                      <html:div class="flex items-end justify-center gap-1 w-full h-full pb-1">
+                        <html:div class="custom-target-bar-2 w-3 bg-[#0ca2db] rounded-t-sm transition-all duration-500" style="height: 0%;"></html:div>
+                        <html:div class="custom-achieve-bar-2 w-3 bg-gradient-to-t from-[#85c441] to-[#a2d867] rounded-t-sm shadow-sm transition-all duration-500" style="height: 0%;"></html:div>
+                      </html:div>
+                      <html:span class="text-[9px] font-bold text-slate-400">Week 3</html:span>
+                    </html:div>
+                    <html:div class="flex flex-col items-center justify-end h-full gap-2 w-10">
+                      <html:div class="flex items-end justify-center gap-1 w-full h-full pb-1">
+                        <html:div class="custom-target-bar-3 w-3 bg-[#0ca2db] rounded-t-sm transition-all duration-500" style="height: 0%;"></html:div>
+                        <html:div class="custom-achieve-bar-3 w-3 bg-gradient-to-t from-[#85c441] to-[#a2d867] rounded-t-sm shadow-sm transition-all duration-500" style="height: 0%;"></html:div>
+                      </html:div>
+                      <html:span class="text-[9px] font-bold text-slate-400">Week 4</html:span>
+                    </html:div>
+                  </html:div>
                 </html:div>
 
                 <!-- Chart Legend -->
@@ -88,7 +117,7 @@
 
               <html:div class="grid grid-cols-2 gap-3">
                 
-                <html:div class="bg-[#eb3330] rounded-tl-[28px] rounded-br-[28px] rounded-tr-[4px] rounded-bl-[4px] p-3.5 text-white shadow-sm flex flex-col justify-between h-24 hover:scale-[1.02] transition-transform cursor-pointer">
+                <html:div onclick="window.homeApp.openExpiredContracts()" class="bg-[#eb3330] rounded-tl-[28px] rounded-br-[28px] rounded-tr-[4px] rounded-bl-[4px] p-3.5 text-white shadow-sm flex flex-col justify-between h-24 hover:scale-[1.02] transition-transform cursor-pointer">
                   <html:div class="flex justify-between items-start">
                     <Text text="{/activeSaudaMetrics/expired}" class="text-[14px] font-bold tracking-wide text-white" />
                     <html:div class="w-7 h-7 rounded-full bg-white/15 flex items-center justify-center">
@@ -102,7 +131,7 @@
                   </html:div>
                 </html:div>
 
-                <html:div class="bg-[#f49326] rounded-tl-[28px] rounded-br-[28px] rounded-tr-[4px] rounded-bl-[4px] p-3.5 text-white shadow-sm flex flex-col justify-between h-24 hover:scale-[1.02] transition-transform cursor-pointer">
+                <html:div onclick="window.homeApp.openNearExpiredContracts()" class="bg-[#f49326] rounded-tl-[28px] rounded-br-[28px] rounded-tr-[4px] rounded-bl-[4px] p-3.5 text-white shadow-sm flex flex-col justify-between h-24 hover:scale-[1.02] transition-transform cursor-pointer">
                   <html:div class="flex justify-between items-start">
                     <Text text="{/activeSaudaMetrics/nearExpired}" class="text-[14px] font-bold tracking-wide text-white" />
                     <html:div class="w-7 h-7 rounded-full bg-white/15 flex items-center justify-center">
@@ -128,7 +157,7 @@
                   </html:div>
                 </html:div>
 
-                <html:div class="bg-[#e7a726] rounded-tl-[28px] rounded-br-[28px] rounded-tr-[4px] rounded-bl-[4px] p-3.5 text-white shadow-sm flex flex-col justify-between h-24 hover:scale-[1.02] transition-transform cursor-pointer">
+                <html:div onclick="window.homeApp.openPendingSauda()" class="bg-[#e7a726] rounded-tl-[28px] rounded-br-[28px] rounded-tr-[4px] rounded-bl-[4px] p-3.5 text-white shadow-sm flex flex-col justify-between h-24 hover:scale-[1.02] transition-transform cursor-pointer">
                   <html:div class="flex justify-between items-start">
                     <Text text="{/activeSaudaMetrics/pendingSauda}" class="text-[14px] font-bold tracking-wide text-white" />
                     <html:div class="w-7 h-7 rounded-full bg-white/15 flex items-center justify-center">
@@ -142,7 +171,7 @@
                   </html:div>
                 </html:div>
 
-                <html:div class="bg-[#eb3330] rounded-tl-[28px] rounded-br-[28px] rounded-tr-[4px] rounded-bl-[4px] p-3.5 text-white shadow-sm flex flex-col justify-between h-24 hover:scale-[1.02] transition-transform cursor-pointer">
+                <html:div onclick="window.homeApp.openOverdue()" class="bg-[#eb3330] rounded-tl-[28px] rounded-br-[28px] rounded-tr-[4px] rounded-bl-[4px] p-3.5 text-white shadow-sm flex flex-col justify-between h-24 hover:scale-[1.02] transition-transform cursor-pointer">
                   <html:div class="flex justify-between items-start">
                     <html:span class="text-[10px] font-medium opacity-90 block">Over Due</html:span>
                     <html:div class="w-7 h-7 rounded-full bg-white/15 flex items-center justify-center font-bold text-xs text-white">
@@ -154,7 +183,7 @@
                   </html:div>
                 </html:div>
 
-                <html:div class="bg-[#f49326] rounded-tl-[28px] rounded-br-[28px] rounded-tr-[4px] rounded-bl-[4px] p-3.5 text-white shadow-sm flex flex-col justify-between h-24 hover:scale-[1.02] transition-transform cursor-pointer">
+                <html:div onclick="window.homeApp.openTomorrowDue()" class="bg-[#f49326] rounded-tl-[28px] rounded-br-[28px] rounded-tr-[4px] rounded-bl-[4px] p-3.5 text-white shadow-sm flex flex-col justify-between h-24 hover:scale-[1.02] transition-transform cursor-pointer">
                   <html:div class="flex justify-between items-start">
                     <html:span class="text-[10px] font-medium opacity-90 block">Tomorrow Due</html:span>
                     <html:div class="w-7 h-7 rounded-full bg-white/15 flex items-center justify-center font-bold text-xs text-white">

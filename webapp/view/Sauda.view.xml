@@ -21,30 +21,30 @@
                 <html:div class="absolute inset-x-0 bottom-30 border-b border-slate-100 w-full"></html:div>
 
                 <!-- 0-10 Days (0 value) -->
-                <html:div class="flex flex-col items-center flex-1">
-                  <html:div class="text-[10px] font-bold text-slate-400 mb-1">0</html:div>
+                <html:div class="flex flex-col items-center justify-end flex-1 h-full relative z-10">
+                  <html:div class="text-[10px] font-bold text-slate-400 mb-1 relative z-10 bg-white px-1">0</html:div>
                   <html:div class="w-8 bg-[#fab915] rounded-t opacity-10" style="height: 2px"></html:div>
                   <html:span class="text-[10px] font-bold text-slate-600 mt-2">0-10</html:span>
                 </html:div>
 
                 <!-- 11-20 Days (0 value) -->
-                <html:div class="flex flex-col items-center flex-1">
-                  <html:div class="text-[10px] font-bold text-slate-400 mb-1">0</html:div>
+                <html:div class="flex flex-col items-center justify-end flex-1 h-full relative z-10">
+                  <html:div class="text-[10px] font-bold text-slate-400 mb-1 relative z-10 bg-white px-1">0</html:div>
                   <html:div class="w-8 bg-[#fab915] rounded-t opacity-10" style="height: 2px"></html:div>
                   <html:span class="text-[10px] font-bold text-slate-600 mt-2">11-20</html:span>
                 </html:div>
 
                 <!-- 21-30 Days (approx 1,800 MT value) -->
-                <html:div class="flex flex-col items-center flex-1">
-                  <html:div class="text-[10px] font-bold text-slate-800 mb-1">1,820</html:div>
-                  <html:div class="w-8 bg-[#fab915] rounded-t-sm shadow-2xs transition-all hover:brightness-105 duration-300" style="height: 38%"></html:div>
+                <html:div class="flex flex-col items-center justify-end flex-1 h-full relative z-10">
+                  <html:div class="text-[10px] font-bold text-slate-800 mb-1 relative z-10 bg-white px-1">1,820</html:div>
+                  <html:div class="w-8 bg-[#009bde] rounded-t-sm shadow-2xs transition-all hover:brightness-105 duration-300" style="height: 38%"></html:div>
                   <html:span class="text-[10px] font-bold text-slate-600 mt-2">21-30</html:span>
                 </html:div>
 
                 <!-- >30 Days (approx 5,200 MT value) -->
-                <html:div class="flex flex-col items-center flex-1">
-                  <html:div class="text-[10px] font-bold text-slate-800 mb-1">5,268</html:div>
-                  <html:div class="w-8 bg-[#fab915] rounded-t-sm shadow-xs transition-all hover:brightness-105 duration-300 animate-pulse-slow" style="height: 85%"></html:div>
+                <html:div class="flex flex-col items-center justify-end flex-1 h-full relative z-10">
+                  <html:div class="text-[10px] font-bold text-slate-800 mb-1 relative z-10 bg-white px-1">5,268</html:div>
+                  <html:div class="w-8 bg-[#009bde] rounded-t-sm shadow-xs transition-all hover:brightness-105 duration-300 animate-pulse-slow" style="height: 85%"></html:div>
                   <html:span class="text-[10px] font-bold text-slate-600 mt-2">&gt;30</html:span>
                 </html:div>
               </html:div>

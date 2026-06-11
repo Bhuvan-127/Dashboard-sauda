@@ -1,5 +1,5 @@
 _schema-version: "3.2"
-ID: distributor-app
+ID: dashboardsauda
 description: An SAP Fiori application.
 version: 0.0.1
 parameters:
@@ -11,50 +11,60 @@ build-parameters:
         - npm install
         - npm run build
 modules:
-  - name: distributor-app-destination-content
+  - name: dashboardsauda-approuter
+    type: approuter.nodejs
+    path: approuter
+    parameters:
+      disk-quota: 256M
+      memory: 256M
+    requires:
+      - name: dashboardsauda-uaa
+      - name: dashboardsauda-repo-runtime
+      - name: dashboardsauda-destination-service
+  - name: dashboardsauda-destination-content
     type: com.sap.application.content
     build-parameters:
       no-source: true
     requires:
-      - name: distributor-app-destination-service
+      - name: dashboardsauda-destination-service
         parameters:
           content-target: true
-      - name: distributor-app-repo-host
+      - name: dashboardsauda-repo-host
         parameters:
-          ServiceInstanceName: distributor-app-html5-srv
-      - name: distributor-app-uaa
+          ServiceInstanceName: dashboardsauda-html5-srv
+      - name: dashboardsauda-uaa
         parameters:
           service-key:
-            name: distributor-app-uaa-key
+            name: dashboardsauda-uaa-key
     parameters:
       content:
         instance:
           destinations:
-            - Name: distributor-app_html5_repo_host
-              ServiceInstanceName: distributor-app-html5-srv
-              ServiceKeyName: distributor-app-repo-host-key
-              sap.cloud.service: distributor-app
+            - Name: dashboardsauda_html5_repo_host
+              ServiceInstanceName: dashboardsauda-html5-srv
+              ServiceKeyName: dashboardsauda-repo-host-key
+              sap.cloud.service: dashboardsauda
             - Authentication: OAuth2UserTokenExchange
-              Name: distributor-app_uaa
-              ServiceInstanceName: distributor-app-xsuaa-srv
-              ServiceKeyName: distributor-app-uaa-key
-              sap.cloud.service: distributor-app
+              Name: dashboardsauda_uaa
+              ServiceInstanceName: dashboardsauda-xsuaa-srv
+              ServiceKeyName: dashboardsauda-uaa-key
+              sap.cloud.service: dashboardsauda
           existing_destinations_policy: ignore
-  - name: distributor-app-app-content
+  - name: dashboardsauda-app-content
     type: com.sap.application.content
     path: .
     requires:
-      - name: distributor-app-repo-host
+      - name: dashboardsauda-repo-host
         parameters:
           content-target: true
     build-parameters:
       build-result: resources
       requires:
         - artifacts:
-            - distributor-app.zip
-          name: distributor-app
+            - dashboardsauda.zip
+          name: dashboardsauda
           target-path: resources/
-  - name: distributor-app
+  - name: dashboardsauda
     type: html5
     path: .
     build-parameters:
@@ -66,7 +76,12 @@ modules:
       supported-platforms: []
 
 resources:
-  - name: distributor-app-destination-service
+  - name: dashboardsauda-repo-runtime
+    type: org.cloudfoundry.managed-service
+    parameters:
+      service: html5-apps-repo
+      service-plan: app-runtime
+  - name: dashboardsauda-destination-service
     type: org.cloudfoundry.managed-service
     parameters:
       config:
@@ -82,18 +97,18 @@ resources:
             existing_destinations_policy: update
         version: 1.0.0
       service: destination
-      service-name: distributor-app-destination-service
+      service-name: dashboardsauda-destination-service
       service-plan: lite
-  - name: distributor-app-uaa
+  - name: dashboardsauda-uaa
     type: org.cloudfoundry.managed-service
     parameters:
       path: ./xs-security.json
       service: xsuaa
-      service-name: distributor-app-xsuaa-srv
+      service-name: dashboardsauda-xsuaa-srv
       service-plan: application
-  - name: distributor-app-repo-host
+  - name: dashboardsauda-repo-host
     type: org.cloudfoundry.managed-service
     parameters:
       service: html5-apps-repo
-      service-name: distributor-app-html5-srv
+      service-name: dashboardsauda-html5-srv
       service-plan: app-host

@@ -7,13 +7,16 @@
     <html:div class="flex flex-col h-full relative overflow-hidden font-sans text-slate-800">
         
         <!-- BRAND MAIN BACKGROUND ARCH DESIGN OVERLAY -->
-        <html:div class="absolute top-0 left-0 right-0 h-44 bg-gradient-to-b from-[#fcebd9] to-[#ffffff] rounded-b-[40px] -z-10"></html:div>
+        <VBox id="appBackgroundArch" class="hidden h-0 w-0">
+            <html:div class="absolute top-0 left-0 right-0 h-44 bg-gradient-to-b from-[#fcebd9] to-[#ffffff] rounded-b-[40px] -z-10"></html:div>
+        </VBox>
         
         <!-- APP HEADER SECTION -->
-        <html:div class="px-5 py-3 flex justify-between items-center bg-transparent shrink-0">
+        <VBox id="appHeaderBar" class="hidden shrink-0">
+            <html:div class="px-5 py-3 flex justify-between items-center bg-transparent shrink-0">
           <html:div class="flex items-center gap-3">
             <html:div class="w-12 h-12 rounded-full shadow-md flex items-center justify-center overflow-hidden shrink-0 bg-white">
-              <html:img src="images/sauda_logo.png" class="w-full h-full object-cover" alt="Sauda Logo" />
+              <core:HTML xmlns:core="sap.ui.core" content="{path: '/currentTime', formatter: '.formatLogo'}" />
             </html:div>
             
             <html:div class="flex flex-col">
@@ -31,13 +34,16 @@
             </html:div>
           </html:div>
 
-          <html:button class="relative w-9 h-9 rounded-full bg-white shadow-sm flex items-center justify-center text-slate-600 hover:bg-orange-50 transition-colors">
-            <html:svg class="w-5 h-5 text-[#f37a20]" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2">
-              <html:path stroke-linecap="round" stroke-linejoin="round" d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9" />
-            </html:svg>
-            <html:span class="absolute top-1.5 right-1.5 w-2 h-2 bg-red-500 rounded-full ring-2 ring-white"></html:span>
-          </html:button>
+          <HBox id="notificationBellBtn">
+            <html:button onclick="window.distApp.onBellPress()" class="relative w-9 h-9 rounded-full bg-white shadow-sm flex items-center justify-center text-slate-600 hover:bg-orange-50 transition-colors">
+              <html:svg class="w-5 h-5 text-[#f37a20]" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2">
+                <html:path stroke-linecap="round" stroke-linejoin="round" d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9" />
+              </html:svg>
+              <core:HTML xmlns:core="sap.ui.core" content="{= ${/unreadCount} > 0 ? '&lt;span class=\'absolute top-1.5 right-1.5 w-3.5 h-3.5 flex items-center justify-center text-[8px] font-bold text-white bg-red-500 rounded-full ring-2 ring-white\'&gt;' + ${/unreadCount} + '&lt;/span&gt;' : '' }" />
+            </html:button>
+          </HBox>
         </html:div>
+        </VBox>
 
         <!-- ROUTER OUTLET -->
         <html:div class="flex-1 overflow-y-auto px-4 pb-20 scrollbar-none relative">
@@ -48,8 +54,10 @@
         <core:HTML xmlns:core="sap.ui.core" content="{path: '/activeModal', formatter: '.formatModal'}" />
 
         <!-- STICKY BOTTOM NAVIGATION BAR -->
-        <html:div class="absolute bottom-0 left-0 right-0 h-16 bg-white border-t border-slate-100 flex justify-around items-center px-2 py-1 shadow-lg z-50 shrink-0">
+        <VBox id="appFooterBar" class="hidden shrink-0">
+            <html:div class="absolute bottom-0 left-0 right-0 h-16 bg-white border-t border-slate-100 flex justify-around items-center px-2 py-1 shadow-lg z-50 shrink-0">
           <core:HTML xmlns:core="sap.ui.core" content="{path: '/selectedNavTab', formatter: '.formatBottomNav'}" />
         </html:div>
+        </VBox>
     </html:div>
 </mvc:View>

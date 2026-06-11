@@ -72,6 +72,20 @@
                   <html:path stroke-linecap="round" stroke-linejoin="round" d="M8.25 4.5l7.5 7.5-7.5 7.5" />
                 </html:svg>
               </html:div>
+              <!-- Logout Button -->
+              <html:div press=".onLogout" class="p-4 flex items-center justify-between hover:bg-red-50 active:bg-red-100 transition-colors cursor-pointer group" onclick="window.moreApp.onLogout()">
+                <html:div class="flex items-center gap-3">
+                  <html:div class="w-9 h-9 rounded-xl bg-red-100 text-red-600 flex items-center justify-center group-hover:bg-red-500 group-hover:text-white transition-colors">
+                    <html:svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                      <html:path stroke-linecap="round" stroke-linejoin="round" d="M15.75 9V5.25A2.25 2.25 0 0013.5 3h-6a2.25 2.25 0 00-2.25 2.25v13.5A2.25 2.25 0 007.5 21h6a2.25 2.25 0 002.25-2.25V15M12 9l-3 3m0 0l3 3m-3-3h12.75" />
+                    </html:svg>
+                  </html:div>
+                  <html:span class="text-sm font-bold text-red-600">Secure Logout</html:span>
+                </html:div>
+                <html:svg class="w-5 h-5 text-red-400 group-hover:text-red-600 transition-colors" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <html:path stroke-linecap="round" stroke-linejoin="round" d="M8.25 4.5l7.5 7.5-7.5 7.5" />
+                </html:svg>
+              </html:div>
             </html:div>
         </html:div>
     </Page>

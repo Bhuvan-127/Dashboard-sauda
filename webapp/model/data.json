@@ -1,67 +1,271 @@
 {
-  "activeSaudaMetrics": {
-    "target": 15000,
-    "achievement": 8200,
-    "weekData": [
-      { "week": "Week 1", "target": 3750, "achievement": 2100 },
-      { "week": "Week 2", "target": 3750, "achievement": 3000 },
-      { "week": "Week 3", "target": 3750, "achievement": 3100 },
-      { "week": "Week 4", "target": 3750, "achievement": 0 }
-    ],
-    "expired": "21.14 MT",
-    "nearExpired": "168.776 MT",
-    "todaysRate": "Average Book Rate",
-    "pendingSauda": "2268.486 MT",
-    "overDue": "₹ 9625087.08",
-    "tomorrowDue": "₹ 15260561.00"
-  },
-  "ledgerData": [
-    { "name": "SWATI ENTERPRISES", "outstanding": 33032736.95, "location": "Visakhapatnam-Andhra Pradesh" },
-    { "name": "Shrikrishnashraya Trading company", "outstanding": 28880379.77, "location": "Guntur-Andhra Pradesh" },
-    { "name": "Kailash Kirana stores", "outstanding": 13841956.08, "location": "Vijayawada-Andhra Pradesh" },
-    { "name": "Jaiswal Agencies", "outstanding": 13671388.79, "location": "Visakhapatnam-Andhra Pradesh" },
-    { "name": "Madhavlal Jankilal trading pvt ltd", "outstanding": 11848838.13, "location": "Nellore-Andhra Pradesh" },
-    { "name": "KHANANI PROVISION", "outstanding": 10855503.94, "location": "Tirupati-Andhra Pradesh" },
-    { "name": "Rameshwarlal Biharilal agrawal", "outstanding": 6915994.00, "location": "Visakhapatnam-Andhra Pradesh" },
-    { "name": "Chandumal Bhagwandas", "outstanding": 6070019.79, "location": "Kakinada-Andhra Pradesh" },
-    { "name": "Prakash Sales", "outstanding": 4602658.22, "location": "Anantapur-Andhra Pradesh" },
-    { "name": "Iqbal Kirana stores", "outstanding": 3936407.14, "location": "Kurnool-Andhra Pradesh" }
-  ],
-  "bookingsList": [
-    {
-      "name": "Adithi Trading",
-      "location": "Visakhapatnam-Andhra Pradesh",
-      "pin": "211345",
-      "expanded": false,
-      "bookings": [
-        { "id": "00014890", "date": "08-08-2022", "status": "Approved", "product": "MUSTARD OIL (2 SKU)" }
-      ]
-    },
-    {
-      "name": "RAJ SALES",
-      "location": "Visakhapatnam-Andhra Pradesh",
-      "pin": "2112934",
-      "expanded": false,
-      "bookings": [
-        { "id": "00014902", "date": "10-08-2022", "status": "Approved", "product": "SOYA BEAN OIL (1 SKU)" }
-      ]
-    },
-    {
-      "name": "AADINATH TRENDING COMPANY",
-      "location": "Visakhapatnam-Andhra Pradesh",
-      "pin": "2112932",
-      "expanded": true,
-      "bookings": [
-        { "id": "00014911", "date": "11-08-2022", "status": "Approved", "product": "SOYA BEAN OIL (1 SKU)" },
-        { "id": "00014912", "date": "11-08-2022", "status": "Approved", "product": "SOYA BEAN OIL (1 SKU)" },
-        { "id": "119", "date": "16-08-2022", "status": "Approved", "product": "SOYA BEAN OIL (1 SKU)" }
-      ]
-    }
-  ],
-  "distributorList": ["All Distributor", "Swati Enterprises", "Shrikrishna Traders", "Kailash Distributors"],
-  "selectedDistributor": "All Distributor",
-  "selectedSaudaSalesTab": "Sauda",
-  "selectedTimeframe": "MTD",
-  "currentTime": "05:24 PM",
-  "ledgerSearchText": ""
+    "isLoggedIn": false,
+    "activeSaudaMetrics":  {
+                               "target":  15000,
+                               "achievement":  8200,
+                               "weekData":  [
+                                                {
+                                                    "week":  "Week 1",
+                                                    "target":  3750,
+                                                    "achievement":  2100
+                                                },
+                                                {
+                                                    "week":  "Week 2",
+                                                    "target":  3750,
+                                                    "achievement":  3000
+                                                },
+                                                {
+                                                    "week":  "Week 3",
+                                                    "target":  3750,
+                                                    "achievement":  3100
+                                                },
+                                                {
+                                                    "week":  "Week 4",
+                                                    "target":  3750,
+                                                    "achievement":  0
+                                                }
+                                            ],
+                               "expired":  "21.14 MT",
+                               "nearExpired":  "168.776 MT",
+                               "todaysRate":  "Average Book Rate",
+                               "pendingSauda":  "2268.486 MT",
+                               "overDue":  "â‚¹ 9625087.08",
+                               "tomorrowDue":  "â‚¹ 15260561.00"
+                           },
+    "ledgerData":  [
+                       {
+                           "name":  "SWATI ENTERPRISES",
+                           "outstanding":  33032736.95,
+                           "location":  "Visakhapatnam-Andhra Pradesh"
+                       },
+                       {
+                           "name":  "Shrikrishnashraya Trading company",
+                           "outstanding":  28880379.77,
+                           "location":  "Guntur-Andhra Pradesh"
+                       },
+                       {
+                           "name":  "Kailash Kirana stores",
+                           "outstanding":  13841956.08,
+                           "location":  "Vijayawada-Andhra Pradesh"
+                       },
+                       {
+                           "name":  "Jaiswal Agencies",
+                           "outstanding":  13671388.79,
+                           "location":  "Visakhapatnam-Andhra Pradesh"
+                       },
+                       {
+                           "name":  "Madhavlal Jankilal trading pvt ltd",
+                           "outstanding":  11848838.13,
+                           "location":  "Nellore-Andhra Pradesh"
+                       },
+                       {
+                           "name":  "KHANANI PROVISION",
+                           "outstanding":  10855503.94,
+                           "location":  "Tirupati-Andhra Pradesh"
+                       },
+                       {
+                           "name":  "Rameshwarlal Biharilal agrawal",
+                           "outstanding":  6915994.00,
+                           "location":  "Visakhapatnam-Andhra Pradesh"
+                       },
+                       {
+                           "name":  "Chandumal Bhagwandas",
+                           "outstanding":  6070019.79,
+                           "location":  "Kakinada-Andhra Pradesh"
+                       },
+                       {
+                           "name":  "Prakash Sales",
+                           "outstanding":  4602658.22,
+                           "location":  "Anantapur-Andhra Pradesh"
+                       },
+                       {
+                           "name":  "Iqbal Kirana stores",
+                           "outstanding":  3936407.14,
+                           "location":  "Kurnool-Andhra Pradesh"
+                       }
+                   ],
+    "bookingsList":  [
+                         {
+                             "name":  "Adithi Trading",
+                             "location":  "Visakhapatnam-Andhra Pradesh",
+                             "pin":  "211345",
+                             "expanded":  false,
+                             "bookings":  [
+                                              {
+                                                  "id":  "00014890",
+                                                  "date":  "08-08-2022",
+                                                  "status":  "Approved",
+                                                  "product":  "MUSTARD OIL (2 SKU)"
+                                              }
+                                          ]
+                         },
+                         {
+                             "name":  "RAJ SALES",
+                             "location":  "Visakhapatnam-Andhra Pradesh",
+                             "pin":  "2112934",
+                             "expanded":  false,
+                             "bookings":  [
+                                              {
+                                                  "id":  "00014902",
+                                                  "date":  "10-08-2022",
+                                                  "status":  "Approved",
+                                                  "product":  "SOYA BEAN OIL (1 SKU)"
+                                              }
+                                          ]
+                         },
+                         {
+                             "name":  "AADINATH TRENDING COMPANY",
+                             "location":  "Visakhapatnam-Andhra Pradesh",
+                             "pin":  "2112932",
+                             "expanded":  true,
+                             "bookings":  [
+                                              {
+                                                  "id":  "00014911",
+                                                  "date":  "11-08-2022",
+                                                  "status":  "Approved",
+                                                  "product":  "SOYA BEAN OIL (1 SKU)"
+                                              },
+                                              {
+                                                  "id":  "00014912",
+                                                  "date":  "11-08-2022",
+                                                  "status":  "Approved",
+                                                  "product":  "SOYA BEAN OIL (1 SKU)"
+                                              },
+                                              {
+                                                  "id":  "119",
+                                                  "date":  "16-08-2022",
+                                                  "status":  "Approved",
+                                                  "product":  "SOYA BEAN OIL (1 SKU)"
+                                              }
+                                          ]
+                         }
+                     ],
+    "distributorList":  [
+                            "All Distributor",
+                            "Swati Enterprises",
+                            "Shrikrishna Traders",
+                            "Kailash Distributors"
+                        ],
+    "selectedDistributor":  "All Distributor",
+    "selectedSaudaSalesTab":  "Sauda",
+    "selectedTimeframe":  "MTD",
+    "selectedNavTab":  "home",
+    "currentTime":  "05:24 PM",
+    "ledgerSearchText":  "",
+    "unreadCount":  3,
+    "notifications":  [
+                          {
+                              "id":  "N1",
+                              "description":  "Your Sauda request #4582 for 500 L Soya Bean Edible Oil has been approved by the area manager.",
+                              "time":  "10 mins ago",
+                              "type":  "success",
+                              "title":  "Sauda Approved",
+                              "read":  false
+                          },
+                          {
+                              "id":  "N2",
+                              "description":  "Price for Kachi Ghani Mustard Oil has been updated to Rs. 1,15,600/MT effective immediately.",
+                              "time":  "1 hour ago",
+                              "type":  "info",
+                              "title":  "Price Update Alert",
+                              "read":  false
+                          },
+                          {
+                              "id":  "N3",
+                              "description":  "You have 3 Sauda requests pending your confirmation for over 48 hours.",
+                              "time":  "3 hours ago",
+                              "type":  "warning",
+                              "title":  "Pending Action Required",
+                              "read":  false
+                          },
+                          {
+                              "id":  "N4",
+                              "description":  "Swati Enterprises has exceeded their credit limit by Rs. 2,50,000.",
+                              "time":  "1 day ago",
+                              "type":  "error",
+                              "title":  "Credit Limit Exceeded",
+                              "read":  true
+                          }
+                      ],
+    "cardDetails":  {
+                        "expired":  [
+                                        {
+                                            "id":  "C-1020",
+                                            "qty":  "10.50 MT",
+                                            "customer":  "Vanguard Enterprises",
+                                            "date":  "2026-05-15",
+                                            "rate":  "Rs. 54,200",
+                                            "status":  "Expired"
+                                        },
+                                        {
+                                            "id":  "C-1028",
+                                            "qty":  "5.64 MT",
+                                            "customer":  "Swastik Traders",
+                                            "date":  "2026-05-20",
+                                            "rate":  "Rs. 54,100",
+                                            "status":  "Expired"
+                                        },
+                                        {
+                                            "id":  "C-1033",
+                                            "qty":  "5.00 MT",
+                                            "customer":  "Apex Industries",
+                                            "date":  "2026-05-25",
+                                            "rate":  "Rs. 54,300",
+                                            "status":  "Expired"
+                                        }
+                                    ],
+                        "nearExpired":  [
+                                            {
+                                                "id":  "C-1102",
+                                                "qty":  "85.20 MT",
+                                                "customer":  "Krishna \u0026 Co",
+                                                "date":  "2026-06-15",
+                                                "rate":  "Rs. 54,200",
+                                                "status":  "Expires in 5 days"
+                                            },
+                                            {
+                                                "id":  "C-1109",
+                                                "qty":  "53.576 MT",
+                                                "customer":  "Sai Baba Distributors",
+                                                "date":  "2026-06-18",
+                                                "rate":  "Rs. 54,400",
+                                                "status":  "Expires in 8 days"
+                                            },
+                                            {
+                                                "id":  "C-1115",
+                                                "qty":  "30.00 MT",
+                                                "customer":  "Galaxy Sales Corp",
+                                                "date":  "2026-06-20",
+                                                "rate":  "Rs. 54,150",
+                                                "status":  "Expires in 10 days"
+                                            }
+                                        ],
+                        "pendingSauda":  [
+                                             {
+                                                 "id":  "PS-701",
+                                                 "qty":  "1200.00 MT",
+                                                 "customer":  "Rohan Agri Foods",
+                                                 "date":  "2026-06-08",
+                                                 "rate":  "Rs. 54,000",
+                                                 "status":  "Pending Dispatch"
+                                             },
+                                             {
+                                                 "id":  "PS-704",
+                                                 "qty":  "800.486 MT",
+                                                 "customer":  "Sunlight Supermarket",
+                                                 "date":  "2026-06-09",
+                                                 "rate":  "Rs. 54,250",
+                                                 "status":  "Approved"
+                                             },
+                                             {
+                                                 "id":  "PS-709",
+                                                 "qty":  "268.00 MT",
+                                                 "customer":  "Ambika Stores",
+                                                 "date":  "2026-06-09",
+                                                 "rate":  "Rs. 54,300",
+                                                 "status":  "Awaiting Approval"
+                                             }
+                                         ]
+                    }
 }
+

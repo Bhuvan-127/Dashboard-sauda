@@ -4,8 +4,11 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
-    <title>distributor-app</title>
+    <title>Sauda - Distributor App</title>
+    <link rel="manifest" href="pwa-manifest.json">
+    <meta name="theme-color" content="#f37a20">
     <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="css/style.css">
     <style>
         /* Force standard sizes and fonts over SAPUI5 theme defaults to match Angular/Tailwind design exactly */
         html { 
@@ -39,5 +42,18 @@
         data-settings='{"id" : "distributor"}'
         data-handle-validation="true"
     ></div>
+
+    <!-- PWA Service Worker Registration -->
+    <script>
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', function() {
+                navigator.serviceWorker.register('./sw.js').then(function(registration) {
+                    console.log('ServiceWorker registration successful with scope: ', registration.scope);
+                }, function(err) {
+                    console.error('ServiceWorker registration failed: ', err);
+                });
+            });
+        }
+    </script>
 </body>
 </html>
